@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Facundo Denis — Programa de Potencia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0E1613;
+    --bg-panel:#151F1B;
+    --bg-card:#1A2620;
+    --line:#2A3B34;
+    --orange:#FF5A1F;
+    --lime:#C8FF3D;
+    --blue:#4FD1FF;
+    --pink:#FF6FA8;
+    --teal:#3DDC97;
+    --gray:#9DB0A8;
+    --text:#EDF3EF;
+    --text-dim:#93A69D;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      radial-gradient(ellipse 900px 500px at 85% -10%, rgba(255,90,31,0.12), transparent),
+      radial-gradient(ellipse 700px 400px at -5% 10%, rgba(79,209,255,0.08), transparent),
+      var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .display{font-family:'Oswald',sans-serif; text-transform:uppercase;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+
+  /* ===== HERO ===== */
+  .hero{
+    padding:64px 24px 40px;
+    max-width:1100px;
+    margin:0 auto;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    color:var(--orange);
+    font-size:13px;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{content:"";width:24px;height:2px;background:var(--orange);display:inline-block;}
+  .hero h1{
+    font-size:clamp(40px,8vw,84px);
+    font-weight:700;
+    line-height:0.95;
+    margin-top:14px;
+    letter-spacing:-0.01em;
+  }
+  .hero h1 span{color:var(--orange);}
+  .hero-sub{
+    margin-top:18px;
+    max-width:620px;
+    color:var(--text-dim);
+    font-size:16px;
+  }
+  .hero-meta{
+    display:flex;
+    gap:32px;
+    margin-top:36px;
+    flex-wrap:wrap;
+  }
+  .hero-meta div{
+    font-family:'JetBrains Mono',monospace;
+  }
+  .hero-meta .num{font-size:28px; font-weight:700; color:var(--lime);}
+  .hero-meta .lbl{font-size:11px; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.08em;}
+
+  /* ===== OBJETIVOS ===== */
+  .objectives{
+    max-width:1100px;
+    margin:0 auto;
+    padding:40px 24px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .obj-item{
+    background:var(--bg-panel);
+    padding:22px 20px;
+  }
+  .obj-item .n{font-family:'JetBrains Mono',monospace; color:var(--orange); font-size:12px;}
+  .obj-item p{margin-top:8px; font-size:15px; font-weight:500;}
+
+  /* ===== SECTION TITLES ===== */
+  .section{max-width:1100px; margin:0 auto; padding:56px 24px;}
+  .section-head{margin-bottom:28px;}
+  .section-head .tag{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:var(--blue);
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+  }
+  .section-head h2{
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+    font-size:clamp(26px,4vw,38px);
+    margin-top:6px;
+  }
+
+  /* ===== TIMELINE / PISTA (signature element) ===== */
+  .track-wrap{
+    max-width:1100px;
+    margin:0 auto;
+    padding:0 24px 56px;
+  }
+  .track{
+    position:relative;
+    border:1px solid var(--line);
+    background:repeating-linear-gradient(90deg, transparent, transparent 24px, rgba(255,255,255,0.02) 24px, rgba(255,255,255,0.02) 25px);
+    padding:4px;
+  }
+  .lane{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    position:relative;
+  }
+  .lane::before{
+    content:"";
+    position:absolute;
+    top:50%; left:0; right:0;
+    height:2px;
+    background:repeating-linear-gradient(90deg, var(--lime), var(--lime) 10px, transparent 10px, transparent 20px);
+    opacity:0.35;
+  }
+  .phase{
+    padding:22px 16px;
+    border-right:1px solid var(--line);
+    position:relative;
+    z-index:1;
+  }
+  .phase:last-child{border-right:none;}
+  .phase .wk{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    color:var(--text-dim);
+    text-transform:uppercase;
+  }
+  .phase .marker{
+    width:10px; height:10px; border-radius:50%;
+    background:var(--orange);
+    margin:10px 0 12px;
+    box-shadow:0 0 0 4px rgba(255,90,31,0.15);
+  }
+  .phase h3{
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+    font-size:18px;
+    letter-spacing:0.01em;
+  }
+  .phase p{font-size:13px; color:var(--text-dim); margin-top:6px;}
+  .phase .load{
+    display:flex; gap:6px; margin-top:12px;
+  }
+  .load span{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;
+    padding:3px 7px;
+    border:1px solid var(--line);
+    color:var(--text-dim);
+  }
+
+  /* ===== TABS ===== */
+  .tabbar{
+    position:sticky; top:0; z-index:50;
+    background:rgba(14,22,19,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+    display:flex;
+    overflow-x:auto;
+    scrollbar-width:none;
+  }
+  .tabbar::-webkit-scrollbar{display:none;}
+  .tab{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    padding:16px 18px;
+    color:var(--text-dim);
+    background:none;
+    border:none;
+    cursor:pointer;
+    white-space:nowrap;
+    border-bottom:2px solid transparent;
+  }
+  .tab.active{color:var(--text); border-bottom-color:var(--orange);}
+  .tab:hover{color:var(--text);}
+
+  .tabpanel{display:none;}
+  .tabpanel.active{display:block;}
+
+  /* ===== DAY HEADER ===== */
+  .day-head{
+    max-width:1100px; margin:0 auto; padding:40px 24px 8px;
+    display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px;
+  }
+  .day-head h2{font-family:'Oswald',sans-serif; text-transform:uppercase; font-size:clamp(28px,5vw,44px);}
+  .day-head .day-num{font-family:'JetBrains Mono',monospace; color:var(--orange); font-size:14px;}
+  .cap-tags{display:flex; gap:8px; flex-wrap:wrap;}
+  .cap{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px; text-transform:uppercase; letter-spacing:0.05em;
+    padding:5px 10px; border-radius:2px;
+  }
+  .cap-potencia{background:rgba(255,90,31,0.15); color:var(--orange); border:1px solid rgba(255,90,31,0.35);}
+  .cap-velocidad{background:rgba(200,255,61,0.12); color:var(--lime); border:1px solid rgba(200,255,61,0.3);}
+  .cap-fuerza{background:rgba(79,209,255,0.12); color:var(--blue); border:1px solid rgba(79,209,255,0.3);}
+  .cap-reactividad{background:rgba(255,111,168,0.12); color:var(--pink); border:1px solid rgba(255,111,168,0.3);}
+  .cap-core{background:rgba(61,220,151,0.12); color:var(--teal); border:1px solid rgba(61,220,151,0.3);}
+
+  /* ===== EXERCISE CARDS ===== */
+  .exlist{max-width:1100px; margin:0 auto; padding:24px 24px 60px; display:flex; flex-direction:column; gap:14px;}
+  .ex-card{
+    background:var(--bg-card);
+    border:1px solid var(--line);
+    padding:22px;
+    display:grid;
+    grid-template-columns:1fr auto;
+    gap:16px;
+    transition:border-color .2s;
+  }
+  .ex-card:hover{border-color:rgba(255,90,31,0.4);}
+  .ex-top{display:flex; align-items:baseline; gap:14px; flex-wrap:wrap;}
+  .ex-name{font-family:'Oswald',sans-serif; text-transform:uppercase; font-size:20px;}
+  .ex-scheme{font-family:'JetBrains Mono',monospace; color:var(--lime); font-size:14px; font-weight:700;}
+  .ex-note{color:var(--text-dim); font-size:14px; margin-top:8px; max-width:640px;}
+  .ex-variants{margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;}
+  .ex-variants span{
+    font-size:11px; font-family:'JetBrains Mono',monospace;
+    color:var(--text-dim); border:1px solid var(--line); padding:3px 8px;
+  }
+  .ex-video{
+    align-self:center;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:var(--bg);
+    background:var(--orange);
+    padding:10px 14px;
+    text-decoration:none;
+    white-space:nowrap;
+    height:fit-content;
+    display:flex; align-items:center; gap:6px;
+    border:1px solid var(--orange);
+  }
+  .ex-video:hover{background:transparent; color:var(--orange);}
+
+  .core-note{
+    max-width:1100px; margin:-10px auto 40px; padding:0 24px;
+    color:var(--text-dim); font-size:13px; font-family:'JetBrains Mono',monospace;
+  }
+
+  /* ===== WARMUP ===== */
+  .warmup-grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1px;
+    background:var(--line); border:1px solid var(--line);
+  }
+  .warmup-grid a{
+    background:var(--bg-card);
+    padding:16px 18px;
+    color:var(--text);
+    text-decoration:none;
+    font-size:14px;
+    display:flex; justify-content:space-between; align-items:center;
+    gap:8px;
+  }
+  .warmup-grid a:hover{background:var(--bg-panel); color:var(--orange);}
+  .warmup-grid a::after{content:"▶"; font-size:9px; color:var(--text-dim);}
+  .warmup-dur{
+    font-family:'JetBrains Mono',monospace; color:var(--text-dim); font-size:13px; margin-top:14px;
+  }
+
+  /* ===== PULLUP PROGRESSION ===== */
+  .prog-list{display:flex; flex-direction:column; border-left:2px solid var(--line); margin-left:8px;}
+  .prog-step{
+    position:relative; padding:16px 0 16px 28px;
+  }
+  .prog-step::before{
+    content:"";
+    position:absolute; left:-7px; top:20px;
+    width:12px; height:12px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--teal);
+  }
+  .prog-step .wk-lbl{
+    font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--teal); text-transform:uppercase; letter-spacing:0.08em;
+  }
+  .prog-step p{font-size:15px; margin-top:4px; font-weight:500;}
+
+  /* ===== OPTION B ===== */
+  .optb-grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:1px;
+    background:var(--line); border:1px solid var(--line);
+  }
+  .optb-day{background:var(--bg-panel); padding:22px;}
+  .optb-day h4{font-family:'Oswald',sans-serif; text-transform:uppercase; color:var(--orange); font-size:16px; margin-bottom:10px;}
+  .optb-day ul{list-style:none;}
+  .optb-day li{
+    font-size:14px; padding:7px 0; border-bottom:1px solid var(--line); color:var(--text-dim);
+  }
+  .optb-day li:last-child{border-bottom:none;}
+
+  footer{
+    max-width:1100px; margin:0 auto; padding:40px 24px 80px;
+    color:var(--text-dim); font-size:12px; font-family:'JetBrains Mono',monospace;
+    border-top:1px solid var(--line); margin-top:20px;
+  }
+
+  @media (max-width:640px){
+    .ex-card{grid-template-columns:1fr;}
+    .ex-video{width:fit-content;}
+    .lane{grid-template-columns:1fr; }
+    .phase{border-right:none; border-bottom:1px solid var(--line);}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="eyebrow">Programa individual — pretemporada</div>
+  <h1>FACUNDO<br><span>DENIS</span></h1>
+  <p class="hero-sub">Bloque de potencia, velocidad y reactividad. Ocho semanas de trabajo dirigido a mejorar la capacidad de salto, la aceleración, el cambio de dirección y la potencia de tren superior aplicada al lanzamiento y al contacto.</p>
+  <div class="hero-meta">
+    <div><div class="num">8</div><div class="lbl">Semanas</div></div>
+    <div><div class="num">4</div><div class="lbl">Fases</div></div>
+    <div><div class="num">4</div><div class="lbl">Días / semana</div></div>
+    <div><div class="num">2</div><div class="lbl">Opciones de plan</div></div>
+  </div>
+</div>
+
+<div class="objectives">
+  <div class="obj-item"><div class="n">01</div><p>Aumentar la altura de salto</p></div>
+  <div class="obj-item"><div class="n">02</div><p>Mejorar la velocidad en 5–20 m</p></div>
+  <div class="obj-item"><div class="n">03</div><p>Mejorar desaceleración y cambio de dirección</p></div>
+  <div class="obj-item"><div class="n">04</div><p>Lograr la primera dominada estricta (o varias)</p></div>
+  <div class="obj-item"><div class="n">05</div><p>Mejorar la potencia de lanzamiento y contacto</p></div>
+</div>
+
+<div class="section" style="padding-bottom:0;">
+  <div class="section-head">
+    <div class="tag">Periodización</div>
+    <h2>La pista de 8 semanas</h2>
+  </div>
+</div>
+<div class="track-wrap">
+  <div class="track">
+    <div class="lane">
+      <div class="phase">
+        <div class="wk mono">Semanas 1–2</div>
+        <div class="marker"></div>
+        <h3>Absorción de potencia</h3>
+        <p>Base para tolerar cargas explosivas antes de intensificar.</p>
+        <div class="load"><span>VOL. MEDIO</span><span>INT. MEDIA</span></div>
+      </div>
+      <div class="phase">
+        <div class="wk mono">Semanas 3–4</div>
+        <div class="marker" style="background:var(--lime); box-shadow:0 0 0 4px rgba(200,255,61,0.15);"></div>
+        <h3>Contrastes</h3>
+        <p>Sentadilla pesada → saltos → sprint, en la misma serie.</p>
+        <div class="load"><span>VOL. MEDIO</span><span>INT. ALTA</span></div>
+      </div>
+      <div class="phase">
+        <div class="wk mono">Semanas 5–6</div>
+        <div class="marker" style="background:var(--blue); box-shadow:0 0 0 4px rgba(79,209,255,0.15);"></div>
+        <h3>Complejos</h3>
+        <p>Olímpicos + pliometría + balón medicinal + dominadas explosivas asistidas.</p>
+        <div class="load"><span>VOL. MEDIO-BAJO</span><span>INT. ALTA</span></div>
+      </div>
+      <div class="phase">
+        <div class="wk mono">Semanas 7–8</div>
+        <div class="marker" style="background:var(--pink); box-shadow:0 0 0 4px rgba(255,111,168,0.15);"></div>
+        <h3>Máxima velocidad</h3>
+        <p>Expresión: bajo volumen, alta intensidad, descansos largos.</p>
+        <div class="load"><span>VOL. BAJO</span><span>INT. MÁXIMA</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="tabbar" id="tabbar">
+  <button class="tab active" data-tab="calentamiento">Calentamiento</button>
+  <button class="tab" data-tab="dia1">Día 1 · Pierna</button>
+  <button class="tab" data-tab="dia2">Día 2 · Superior</button>
+  <button class="tab" data-tab="dia3">Día 3 · Agilidad</button>
+  <button class="tab" data-tab="dia4">Día 4 · Total</button>
+  <button class="tab" data-tab="dominadas">Progresión dominada</button>
+  <button class="tab" data-tab="opcionb">Opción B</button>
+</div>
+
+<!-- CALENTAMIENTO -->
+<div class="tabpanel active" id="panel-calentamiento">
+  <div class="section">
+    <div class="section-head">
+      <div class="tag">Todos los días</div>
+      <h2>Entrada en calor</h2>
+    </div>
+    <div class="warmup-grid" id="warmup-grid"></div>
+    <p class="warmup-dur">Duración total: 15–20 minutos, antes de cada sesión.</p>
+  </div>
+</div>
+
+<!-- DIA 1 -->
+<div class="tabpanel" id="panel-dia1">
+  <div class="day-head">
+    <div><div class="day-num mono">DÍA 1 / 4</div><h2>Potencia de pierna</h2></div>
+    <div class="cap-tags">
+      <span class="cap cap-potencia">Potencia</span>
+      <span class="cap cap-velocidad">Aceleración</span>
+      <span class="cap cap-core">Core</span>
+    </div>
+  </div>
+  <div class="exlist" id="ex-dia1"></div>
+</div>
+
+<!-- DIA 2 -->
+<div class="tabpanel" id="panel-dia2">
+  <div class="day-head">
+    <div><div class="day-num mono">DÍA 2 / 4</div><h2>Potencia superior</h2></div>
+    <div class="cap-tags">
+      <span class="cap cap-potencia">Potencia</span>
+      <span class="cap cap-fuerza">Fuerza tren superior</span>
+    </div>
+  </div>
+  <div class="exlist" id="ex-dia2"></div>
+</div>
+
+<!-- DIA 3 -->
+<div class="tabpanel" id="panel-dia3">
+  <div class="day-head">
+    <div><div class="day-num mono">DÍA 3 / 4</div><h2>Reactividad y agilidad</h2></div>
+    <div class="cap-tags">
+      <span class="cap cap-reactividad">Reactividad</span>
+      <span class="cap cap-velocidad">Cambio de dirección</span>
+      <span class="cap cap-core">Core</span>
+    </div>
+  </div>
+  <div class="exlist" id="ex-dia3"></div>
+</div>
+
+<!-- DIA 4 -->
+<div class="tabpanel" id="panel-dia4">
+  <div class="day-head">
+    <div><div class="day-num mono">DÍA 4 / 4</div><h2>Potencia total</h2></div>
+    <div class="cap-tags">
+      <span class="cap cap-potencia">Potencia</span>
+      <span class="cap cap-fuerza">Contraste</span>
+      <span class="cap cap-velocidad">Sprint</span>
+    </div>
+  </div>
+  <div class="exlist" id="ex-dia4"></div>
+</div>
+
+<!-- DOMINADAS -->
+<div class="tabpanel" id="panel-dominadas">
+  <div class="section">
+    <div class="section-head">
+      <div class="tag">Objetivo específico</div>
+      <h2>Progresión hacia la primera dominada</h2>
+    </div>
+    <p style="color:var(--text-dim); max-width:600px; margin-bottom:24px;">Se trabaja dentro del Día 2 de cada semana, avanzando un escalón por semana. Si un escalón no se domina, se repite antes de avanzar.</p>
+    <div class="prog-list" id="prog-list"></div>
+  </div>
+</div>
+
+<!-- OPCION B -->
+<div class="tabpanel" id="panel-opcionb">
+  <div class="section">
+    <div class="section-head">
+      <div class="tag">Alternativa</div>
+      <h2>Opción B — orientada al rendimiento deportivo</h2>
+    </div>
+    <p style="color:var(--text-dim); max-width:640px; margin-bottom:24px;">Misma estructura semanal (4 días), con ejercicios más directamente transferibles al gesto deportivo. Útil como alternativa o para alternar semana por medio con la Opción A.</p>
+    <div class="optb-grid" id="optb-grid"></div>
+  </div>
+</div>
+
+<footer>
+  Programa de Facundo Denis — 8 semanas · Potencia / Velocidad / Reactividad. Ajustar cargas según respuesta individual (RPE, calidad del salto, velocidad de sprint) semana a semana.
+</footer>
+
+<script>
+const yt = (q) => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q + " tecnica ejercicio");
+
+// ---------- WARMUP ----------
+const warmup = [
+  "Movilidad de tobillo","Movilidad de cadera","Movilidad torácica","Respiración diafragmática",
+  "Activación de CORE","Monster Walk","Puente de glúteos","Skipping","Carioca",
+  "Saltitos reactivos","Pogo jumps","3 aceleraciones progresivas"
+];
+document.getElementById("warmup-grid").innerHTML = warmup.map(w =>
+  `<a href="${yt(w)}" target="_blank" rel="noopener">${w}</a>`
+).join("");
+
+// ---------- CAPACITY CHIP HELPER ----------
+function chip(cap){
+  const map = {
+    potencia:["Potencia","cap-potencia"], velocidad:["Velocidad","cap-velocidad"],
+    fuerza:["Fuerza","cap-fuerza"], reactividad:["Reactividad","cap-reactividad"], core:["Core","cap-core"]
+  };
+  const [label,cls] = map[cap];
+  return `<span class="cap ${cls}">${label}</span>`;
+}
+
+function renderExercises(containerId, exercises){
+  document.getElementById(containerId).innerHTML = exercises.map(ex => `
+    <div class="ex-card">
+      <div>
+        <div class="ex-top">
+          <span class="ex-name">${ex.name}</span>
+          <span class="ex-scheme">${ex.scheme}</span>
+          ${ex.caps.map(chip).join("")}
+        </div>
+        <p class="ex-note">${ex.note}</p>
+        ${ex.variants ? `<div class="ex-variants">${ex.variants.map(v=>`<span>${v}</span>`).join("")}</div>` : ""}
+      </div>
+      <a class="ex-video" href="${yt(ex.video || ex.name)}" target="_blank" rel="noopener">▶ Ver video</a>
+    </div>
+  `).join("");
+}
+
+// ---------- DÍA 1 ----------
+renderExercises("ex-dia1", [
+  {name:"Hang Power Clean", scheme:"4×3", caps:["potencia"],
+   note:"Extensión triple explosiva (tobillo-rodilla-cadera) desde la altura de la rodilla, recibiendo la barra en posición alta de sentadilla frontal. Prioriza velocidad de ejecución por sobre el peso.",
+   variants:["High Pull","Jump Shrug","Clean desde bloques"]},
+  {name:"Box Jump", scheme:"5×3", caps:["potencia"],
+   note:"Salto vertical a cajón enfocado en la fase de despegue, no en la altura del cajón. Bajar caminando, nunca saltando hacia atrás.",
+   variants:["Depth Jump","Broad Jump","Vertical Jump"]},
+  {name:"Trap Bar Jump", scheme:"4×4", caps:["potencia","fuerza"],
+   note:"Salto vertical cargado con trap bar (carga liviana-moderada), buscando máxima velocidad de despegue y aterrizaje controlado.",
+   variants:["Sentadilla con salto","Belt Squat Jump"], video:"Trap Bar Jump squat"},
+  {name:"Sprint 10 metros", scheme:"6 reps", caps:["velocidad"],
+   note:"Salidas cortas a máxima intención de aceleración, con recuperación completa entre repeticiones (foco en calidad, no en fatiga).",
+   variants:["Salida acostado","Salida lateral","Salida reacción"]},
+  {name:"Nordic Curl", scheme:"4×5", caps:["fuerza"],
+   note:"Trabajo excéntrico de isquiotibiales, clave para la desaceleración y prevención de lesiones. Controlar el descenso el mayor tiempo posible.",
+   variants:["Curl deslizante","Curl fitball"]},
+]);
+document.getElementById("ex-dia1").insertAdjacentHTML("beforeend", `
+  <div class="ex-card">
+    <div>
+      <div class="ex-top"><span class="ex-name">CORE</span>${chip("core")}</div>
+      <p class="ex-note">Pallof Press · Dead Bug · Farmer Walk — control de tronco anti-rotación y anti-extensión, y transferencia de fuerza en desplazamiento cargado.</p>
+    </div>
+    <a class="ex-video" href="${yt('Pallof Press Dead Bug Farmer Walk')}" target="_blank" rel="noopener">▶ Ver video</a>
+  </div>
+`);
+
+// ---------- DÍA 2 ----------
+renderExercises("ex-dia2", [
+  {name:"Push Press", scheme:"5×3", caps:["potencia","fuerza"],
+   note:"Empuje vertical de barra iniciado con un pequeño impulso de piernas, para transferir potencia de tren inferior al empuje de brazos.",
+   variants:["Push Jerk","Landmine Push Press"]},
+  {name:"Lanzamiento de balón medicinal", scheme:"6×3", caps:["potencia"],
+   note:"Lanzamientos a máxima velocidad de salida, priorizando la aceleración del balón sobre la distancia o el peso.",
+   variants:["Rotacional","Por encima de cabeza","Contra pared"], video:"lanzamiento balon medicinal potencia"},
+  {name:"Dominadas asistidas", scheme:"5 series", caps:["fuerza"],
+   note:"Progresión semanal hacia la dominada estricta (ver pestaña “Progresión dominada”). Reducir la asistencia solo cuando la técnica sea sólida.",
+   video:"dominadas asistidas con banda progresion"},
+  {name:"Remo explosivo", scheme:"4×6", caps:["potencia","fuerza"],
+   note:"Tirón horizontal con intención explosiva en la fase concéntrica y retorno controlado, reforzando la cadena posterior de tren superior.",
+   variants:["Seal Row","Chest Supported Row","TRX Row"]},
+  {name:"Face Pull", scheme:"3×15", caps:["fuerza"],
+   note:"Trabajo de salud de hombro y estabilidad escapular, con volumen moderado-alto y carga liviana.",
+   video:"Face Pull tecnica hombro"},
+]);
+
+// ---------- DÍA 3 ----------
+renderExercises("ex-dia3", [
+  {name:"Drop Jump", scheme:"5×3", caps:["reactividad"],
+   note:"Caída desde un cajón bajo con reacción inmediata hacia un salto vertical. Minimizar el tiempo de contacto en el suelo es el objetivo principal.",
+   variants:["Reactive Jump","Single Leg Drop"]},
+  {name:"Cambios de dirección", scheme:"Circuito", caps:["velocidad","reactividad"],
+   note:"Trabajo de frenado y reaceleración en distintos patrones, con foco en la posición del centro de gravedad al desacelerar.",
+   variants:["5-10-5","T Drill","Y Drill","L Drill"], video:"5-10-5 T drill Y drill agility"},
+  {name:"Sprint con reacción", scheme:"8 reps", caps:["velocidad","reactividad"],
+   note:"Salidas ante un estímulo externo (visual, auditivo o de un compañero), para transferir la velocidad a un contexto de juego real.",
+   variants:["Visual","Auditiva","Con compañero"]},
+  {name:"Saltos unipodales", scheme:"4×5", caps:["reactividad","fuerza"],
+   note:"Saltos a una pierna en distintas direcciones, trabajando estabilidad de tobillo y rodilla en el aterrizaje.",
+   variants:["Lateral","Diagonal","Multidireccional"], video:"single leg bound jump"},
+]);
+document.getElementById("ex-dia3").insertAdjacentHTML("beforeend", `
+  <div class="ex-card">
+    <div>
+      <div class="ex-top"><span class="ex-name">CORE</span>${chip("core")}</div>
+      <p class="ex-note">Copenhagen · Side Plank · Carry unilateral — estabilidad de cadera en el plano frontal y control de tronco bajo carga asimétrica.</p>
+    </div>
+    <a class="ex-video" href="${yt('Copenhagen plank Side Plank unilateral carry')}" target="_blank" rel="noopener">▶ Ver video</a>
+  </div>
+`);
+
+// ---------- DÍA 4 ----------
+renderExercises("ex-dia4", [
+  {name:"Power Snatch", scheme:"4×3", caps:["potencia"],
+   note:"Levantamiento olímpico de un solo tiempo: máxima expresión de potencia de cadera con recepción en sentadilla alta.",
+   variants:["Muscle Snatch","High Pull","Hang Snatch"]},
+  {name:"Contraste — Sentadilla / Box Jump / Sprint", scheme:"3×3 → 3 → 15m", caps:["potencia","fuerza"],
+   note:"Secuencia en el mismo bloque: sentadilla pesada seguida de box jump y sprint de 15 m, aprovechando la potenciación post-activación.",
+   video:"contrast training squat box jump sprint"},
+  {name:"Empuje de trineo", scheme:"6×20 m", caps:["fuerza","potencia"],
+   note:"Empuje o arrastre cargado que refuerza la aceleración horizontal sin el impacto de un sprint máximo.",
+   variants:["Arrastre","Backward","Lateral"]},
+  {name:"Battle Rope", scheme:"6×20\"", caps:["potencia"],
+   note:"Trabajo de potencia y capacidad de tren superior con cuerdas, a máxima intención en cada serie corta.",
+   variants:["Olas","Golpes","Rotacional"]},
+]);
+document.getElementById("ex-dia4").insertAdjacentHTML("beforeend", `
+  <div class="ex-card">
+    <div>
+      <div class="ex-top"><span class="ex-name">Finisher — EMOM 10'</span>${chip("potencia")}</div>
+      <p class="ex-note">Kettlebell Swing · Burpee · Slam Ball, un ejercicio por minuto en rotación durante 10 minutos. Cierre metabólico de la sesión.</p>
+    </div>
+    <a class="ex-video" href="${yt('EMOM kettlebell swing burpee slam ball')}" target="_blank" rel="noopener">▶ Ver video</a>
+  </div>
+`);
+
+// ---------- DOMINADAS ----------
+const prog = [
+  ["Semana 1","Colgado pasivo (20–40 s) + colgado activo con depresión escapular"],
+  ["Semana 1–2","Retracciones escapulares + dominadas con banda gruesa"],
+  ["Semana 3","Dominadas con banda media"],
+  ["Semana 4","Dominadas con banda fina"],
+  ["Semana 5","Excéntricas lentas (5–8 s de bajada)"],
+  ["Semana 6","Isometría en la posición alta (10–20 s)"],
+  ["Semana 6–7","Dominadas parciales (rango medio)"],
+  ["Semana 7","Primera dominada completa"],
+  ["Semana 8","Dominadas completas — varias repeticiones y dominadas explosivas"],
+];
+document.getElementById("prog-list").innerHTML = prog.map(([wk,desc]) => `
+  <div class="prog-step">
+    <div class="wk-lbl mono">${wk}</div>
+    <p>${desc}</p>
+  </div>
+`).join("");
+
+// ---------- OPCION B ----------
+const optb = [
+  ["Día 1", ["Jump Squat","Broad Jump","Sprint","Split Squat explosivo","Hip Thrust dinámico"]],
+  ["Día 2", ["Landmine Press","Dominadas asistidas","Fondos asistidos","Slam Ball","Remo explosivo"]],
+  ["Día 3", ["Agilidad con conos","Escalera de coordinación","Saltos reactivos","Sprint con cambio de dirección","Trabajo de tobillo"]],
+  ["Día 4", ["Hang Clean","Push Press","Saltos con obstáculos","Farmer Walk","Sprints resistidos"]],
+];
+document.getElementById("optb-grid").innerHTML = optb.map(([day,list]) => `
+  <div class="optb-day">
+    <h4>${day}</h4>
+    <ul>${list.map(i=>`<li>${i}</li>`).join("")}</ul>
+  </div>
+`).join("");
+
+// ---------- TABS ----------
+const tabs = document.querySelectorAll(".tab");
+tabs.forEach(t => t.addEventListener("click", () => {
+  tabs.forEach(x => x.classList.remove("active"));
+  document.querySelectorAll(".tabpanel").forEach(p => p.classList.remove("active"));
+  t.classList.add("active");
+  document.getElementById("panel-" + t.dataset.tab).classList.add("active");
+  document.getElementById("tabbar").scrollIntoView({behavior:"smooth", block:"start"});
+}));
+</script>
+
+</body>
+</html>
